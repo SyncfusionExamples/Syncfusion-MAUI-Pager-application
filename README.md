@@ -9,12 +9,20 @@ The sample generates 1,000 in-memory orders and displays them 20 rows at a time.
 ```xml
 <syncfusion:SfDataGrid ItemsSource="{Binding Source={x:Reference dataPager}, Path=PagedSource}" />
 
-<sfpager:SfDataPager x:Name="dataPager"
-                     PageSize="20"
-                     PageCount="8"
-                     NumericButtonCount="8"
-                     AutoEllipsisMode="After"
-                     Source="{Binding OrderInfoCollection}" />
+        <sfpager:SfDataPager x:Name="dataPager"
+                             HorizontalOptions="Fill"
+                             VerticalOptions="Center"
+                             HeightRequest="50"
+                             ButtonSize="36"
+                             ButtonSpacing="8"
+                             ButtonFontSize="14"
+                             PageSize="20"
+                             PageCount="8"
+                             NumericButtonCount="8"
+                             TargetGrid="{Reference dataGrid}"
+                             Source="{Binding OrderInfoCollection}" >       
+        </sfpager:SfDataPager>
+
 ```
 
 ### Features shown
