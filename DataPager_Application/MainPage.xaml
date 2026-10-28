@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:DataPager_Application"
+             xmlns:syncfusion="clr-namespace:Syncfusion.Maui.DataGrid;assembly=Syncfusion.Maui.DataGrid"
+             xmlns:sfpager="clr-namespace:Syncfusion.Maui.DataPager;assembly=Syncfusion.Maui.DataPager"
+             x:Class="DataPager_Application.MainPage">
+    
+    <ContentPage.BindingContext>
+        <local:OrderInfoRepository />
+    </ContentPage.BindingContext>
+
+    <ContentPage.Resources>
+        <Style TargetType="syncfusion:DataGridHeaderCell">
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
+        <DataTemplate x:Key="nextPageButtonTemplate">
+            <Label Text="Next ›" FontAttributes="Bold" VerticalOptions="Center" />
+        </DataTemplate>
+
+    </ContentPage.Resources>
+    
+
+    <Grid RowDefinitions="*,Auto,Auto"  Margin="10">
+        
+        <syncfusion:SfDataGrid ColumnWidthMode="Fill" ItemsSource="{Binding Source={x:Reference dataPager}, Path=PagedSource}">
+            <syncfusion:SfDataGrid.Columns>
+                <syncfusion:DataGridTextColumn MappingName="OrderID" HeaderText="Order ID" />
+                <syncfusion:DataGridTextColumn MappingName="CustomerID" HeaderText="Customer ID" />
+                <syncfusion:DataGridTextColumn MappingName="Customer" HeaderText="Customer" />
+                <syncfusion:DataGridTextColumn MappingName="ShipCity" HeaderText="Ship City" />
+                <syncfusion:DataGridTextColumn MappingName="ShipCountry" HeaderText="Ship Country" />
+            </syncfusion:SfDataGrid.Columns>
+        </syncfusion:SfDataGrid>
+        <Border Grid.Row="1" BackgroundColor="#E5E5E5"  />
+        <Border Grid.Row="2" Margin="180, 10,200,10">
+            <sfpager:SfDataPager x:Name="dataPager"
+                             HorizontalOptions="Fill"
+                             VerticalOptions="Center"
+                             HeightRequest="50"
+                             ButtonSize="36"
+                             ButtonSpacing="8"
+                             ButtonFontSize="14"
+							 PageSize="20"
+                             PageCount="8"
+                             NumericButtonCount="8"
+                             AutoEllipsisMode="After"
+                             Source="{Binding OrderInfoCollection}" >
+                <!--<sfpager:SfDataPager.DefaultStyle>
+                    <sfpager:DataPagerStyle  NextPageButtonTemplate="{StaticResource nextPageButtonTemplate}" />
+                    --><!--<sfpager:DataPagerStyle NumericButtonSelectionBackgroundColor="#0057FF"    
+                                    NumericButtonSelectionTextColor="White"    
+                                    NumericButtonTextColor="#1C1B1F"    
+                                    NavigationButtonIconColor="#49454F"   
+                                    NextPageButtonTemplate="{StaticResource nextPageButtonTemplate}" 
+                                    NavigationButtonDisableIconColor="#9E9E9E"    
+                                    ButtonHoveredBackgroundColor="#1A0057FF" />--><!--
+                </sfpager:SfDataPager.DefaultStyle>-->
+              
+
+            </sfpager:SfDataPager>
+        </Border>
+    </Grid>
+</ContentPage>
